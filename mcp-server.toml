@@ -1,0 +1,151 @@
+server_id = "mcp_task"
+display_name = "Task / Work Management"
+version = "1.0.0"
+domain = "retail-ecommerce"
+sdk_version = "0.1.0"
+risk_level = "medium"
+writes_allowed = "gated"
+transports = ["stdio"]
+credentials = []
+governance_gates = []
+environments = ["development", "staging", "production"]
+
+[[tools]]
+name = "create_list"
+description = "Create a task list"
+risk_class = "internal_write"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "get_list"
+description = "Get a task list"
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "list_lists"
+description = "List task lists by category"
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "list_summary"
+description = "List task counts by status + completion %"
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "create_task"
+description = "Create a task"
+risk_class = "internal_write"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "get_task"
+description = "Get a task by id"
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "list_tasks"
+description = "List tasks by list/status/assignee"
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "update_task"
+description = "Update title/description/priority/due date"
+risk_class = "internal_write"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "assign_task"
+description = "Assign a task to someone"
+risk_class = "internal_write"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "set_status"
+description = "Set task status (blocker-gated; spawns recurrence)"
+risk_class = "internal_write"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "add_dependency"
+description = "Add a dependency (cycle-checked, may block task)"
+risk_class = "internal_write"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "add_checklist_item"
+description = "Add a checklist item to a task"
+risk_class = "internal_write"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "set_checklist_item"
+description = "Check/uncheck a checklist item"
+risk_class = "internal_write"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "add_comment"
+description = "Add a comment to a task"
+risk_class = "internal_write"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "list_comments"
+description = "List a task's comments"
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "delete_task"
+description = "Delete a task (destructive) — gated"
+risk_class = "internal_write"
+requires_approval = true
+credential_bindings = []
+
+[[tools]]
+name = "bulk_reassign"
+description = "Bulk-reassign one person's open tasks — gated"
+risk_class = "internal_write"
+requires_approval = true
+credential_bindings = []
+
+[[tools]]
+name = "overdue"
+description = "Overdue tasks, most overdue first"
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "workload"
+description = "Open task counts per assignee"
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "audit_log"
+description = "Recent audit-trail entries"
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
