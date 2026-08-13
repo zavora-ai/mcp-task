@@ -84,7 +84,7 @@ cd mcp-task && cargo build --release
 ```toml
 server_id = "mcp_task"
 display_name = "Task / Work Management"
-version = "1.0.0"
+version = "1.1.0"
 domain = "retail-ecommerce"
 risk_level = "medium"
 writes_allowed = "gated"
