@@ -1,151 +1,151 @@
 server_id = "mcp_task"
-display_name = "Task / Work Management"
+display_name = "Task"
 version = "1.0.0"
 domain = "retail-ecommerce"
-sdk_version = "0.1.0"
+sdk_version = "0.2.0"
 risk_level = "medium"
 writes_allowed = "gated"
 transports = ["stdio"]
 credentials = []
-governance_gates = []
+governance_gates = ["mrtr_approval"]
 environments = ["development", "staging", "production"]
 
 [[tools]]
 name = "create_list"
-description = "Create a task list"
+description = "Create a task list."
 risk_class = "internal_write"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "get_list"
-description = "Get a task list"
+description = "Get a task list."
 risk_class = "read_only"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "list_lists"
-description = "List task lists by category"
+description = "List task lists, optionally by category."
 risk_class = "read_only"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "list_summary"
-description = "List task counts by status + completion %"
+description = "Summary of a list: task counts by status and completion %."
 risk_class = "read_only"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "create_task"
-description = "Create a task"
+description = "Create a task in a list. priority: low/normal/high/urgent; recurrence: none/daily/weekly/monthly."
 risk_class = "internal_write"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "get_task"
-description = "Get a task by id"
+description = "Get a task by id."
 risk_class = "read_only"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "list_tasks"
-description = "List tasks by list/status/assignee"
+description = "List tasks, optionally by list, status, and/or assignee."
 risk_class = "read_only"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "update_task"
-description = "Update title/description/priority/due date"
+description = "Update a task's title/description/priority/due date."
 risk_class = "internal_write"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "assign_task"
-description = "Assign a task to someone"
+description = "Assign a task to someone."
 risk_class = "internal_write"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "set_status"
-description = "Set task status (blocker-gated; spawns recurrence)"
+description = "Set a task's status (todo/blocked/in_progress/done/cancelled). Moving to in_progress/done is refused while dependencies are unfinished; completing a recurring task spawns the next occurrence and unblocks dependents."
 risk_class = "internal_write"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "add_dependency"
-description = "Add a dependency (cycle-checked, may block task)"
+description = "Add a dependency: task_id depends on depends_on (must be Done first). Rejects self-reference and cycles; marks the task Blocked if the dependency is unfinished."
 risk_class = "internal_write"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "add_checklist_item"
-description = "Add a checklist item to a task"
+description = "Add a checklist item to a task."
 risk_class = "internal_write"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "set_checklist_item"
-description = "Check/uncheck a checklist item"
+description = "Check/uncheck a checklist item by index."
 risk_class = "internal_write"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "add_comment"
-description = "Add a comment to a task"
+description = "Add a comment to a task."
 risk_class = "internal_write"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "list_comments"
-description = "List a task's comments"
+description = "List a task's comments."
 risk_class = "read_only"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "delete_task"
-description = "Delete a task (destructive) — gated"
+description = "Delete a task (and its comments). Refused if other tasks depend on it. Destructive — gated."
 risk_class = "internal_write"
 requires_approval = true
 credential_bindings = []
 
 [[tools]]
 name = "bulk_reassign"
-description = "Bulk-reassign one person's open tasks — gated"
+description = "Bulk-reassign all of one person's open tasks to another. Broad blast radius — gated."
 risk_class = "internal_write"
 requires_approval = true
 credential_bindings = []
 
 [[tools]]
 name = "overdue"
-description = "Overdue tasks, most overdue first"
+description = "Overdue tasks (past due, not done/cancelled), most overdue first."
 risk_class = "read_only"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "workload"
-description = "Open task counts per assignee"
+description = "Workload: open task counts per assignee (and unassigned)."
 risk_class = "read_only"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "audit_log"
-description = "Recent audit-trail entries"
+description = "Recent audit-trail entries (most recent first)."
 risk_class = "read_only"
 requires_approval = false
 credential_bindings = []
